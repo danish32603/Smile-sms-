@@ -1,0 +1,18 @@
+[
+  {
+    "id": 1,
+    "username": "SPEED_SMS",
+    "password": "SpeeD_SmS315",
+    "role": "Admin",
+    "email": "admin@speedsms.com",
+    "balance": 0,
+    "status": "active",
+    "numbers": 0,
+    "created": "2026-08-19T03:08:57.860886",
+    "last_login": null,
+    "company": null,
+    "phone": "",
+    "two_fa": false,
+    "notes": ""
+  }
+]
