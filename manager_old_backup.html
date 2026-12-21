@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manager Panel — RTX SMS</title>
+<link rel="icon" type="image/jpeg" href="/static/img/rtx-logo.jpg">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<link rel="stylesheet" href="/static/css/style.css">
+<style>
+  /* Manager-specific overrides */
+  :root { --accent: #7c3aed; --accent-hover: #6d28d9; --accent-glow: rgba(124,58,237,0.15); }
+  .brand-icon { background: linear-gradient(135deg,#7c3aed,#6d28d9) !important; }
+  .nav-item.active { color: #a78bfa !important; background: rgba(124,58,237,0.12) !important; border-left-color: #7c3aed !important; }
+  .btn-primary { background: #7c3aed !important; }
+  .btn-primary:hover { background: #6d28d9 !important; }
+  .stat-icon.purple { background: rgba(124,58,237,0.15); color: #a78bfa; }
+  .manager-badge {
+    background: linear-gradient(135deg,#7c3aed,#6d28d9);
+    color:#fff; padding:3px 10px; border-radius:20px; font-size:11px; font-weight:700;
+  }
+</style>
+</head>
+<body>
+
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-brand">
+    <img src="/static/img/rtx-logo.jpg" class="brand-logo" alt="RTX SMS">
+    <div style="flex:1;">
+      <div class="brand-text">RTX <strong>SMS</strong></div>
+      <div style="font-size:10px;color:var(--text-muted)" id="mgr-name-sub">Loading…</div>
+    </div>
+    <button class="sidebar-close" onclick="toggleSidebar()"><i class="fas fa-times"></i></button>
+  </div>
+  <div class="sidebar-nav">
+    <div class="nav-item active" onclick="loadPage('dashboard')" id="nav-dashboard">
+      <i class="fas fa-gauge-high"></i><span>Dashboard</span>
+    </div>
+
+    <div class="nav-group-header" onclick="toggleGroup('agents-group')">
+      <span>AGENTS</span><i class="fas fa-chevron-down"></i>
+    </div>
+    <div class="nav-group open" id="agents-group">
+      <div class="nav-item" onclick="loadPage('agents')" id="nav-agents">
+        <i class="fas fa-user-secret"></i><span>My Agents</span>
+      </div>
+      <div class="nav-item" onclick="loadPage('add-agent')" id="nav-add-agent">
+        <i class="fas fa-user-plus"></i><span>Add Agent</span>
+      </div>
+      <div class="nav-item" onclick="loadPage('agent-performance')" id="nav-agent-performance">
+        <i class="fas fa-chart-line"></i><span>Performance</span>
+      </div>
+    </div>
+
+    <div class="nav-group-header" onclick="toggleGroup('clients-group')">
+      <span>CLIENTS</span><i class="fas fa-chevron-down"></i>
+    </div>
+    <div class="nav-group open" id="clients-group">
+      <div class="nav-item" onclick="loadPage('clients')" id="nav-clients">
+        <i class="fas fa-users"></i><span>All Clients</span>
+      </div>
+      <div class="nav-item" onclick="loadPage('add-client')" id="nav-add-client">
+        <i class="fas fa-user-plus"></i><span>Add Client</span>
+      </div>
+      <div class="nav-item" onclick="loadPage('client-balances')" id="nav-client-balances">
+        <i class="fas fa-dollar-sign"></i><span>Balances</span>
+      </div>
+      <div class="nav-item" onclick="loadPage('client-limits')" id="nav-client-limits">
+        <i class="fas fa-sliders"></i><span>Limits &amp; Quotas</span>
+      </div>
+    </div>
+
+    <div class="nav-group-header" onclick="toggleGroup('sms-group')">
+      <span>SMS &amp; STATS</span><i class="fas fa-chevron-down"></i>
+    </div>
+    <div class="nav-group open" id="sms-group">
+      <div class="nav-item" onclick="loadPage('sms-overview')" id="nav-sms-overview">
+        <i class="fas fa-comment-sms"></i><span>SMS Overview</span>
+      </div>
+      <div class="nav-item" onclick="loadPage('traffic')" id="nav-traffic">
+        <i class="fas fa-chart-line"></i><span>Live Traffic</span>
+        <span class="nav-badge live" style="background:var(--red)">●</span>
+      </div>
+      <div class="nav-item" onclick="loadPage('reports')" id="nav-reports">
+        <i class="fas fa-file-lines"></i><span>Reports</span>
+      </div>
+      <div class="nav-item" onclick="loadPage('news')" id="nav-news">
+        <i class="fas fa-bullhorn"></i><span>News</span>
+      </div>
+      <div class="nav-item" onclick="loadPage('sms-test-panel')" id="nav-sms-test-panel">
+        <i class="fas fa-vial"></i><span>SMS Test Panel</span>
+      </div>
+      <div class="nav-item" onclick="loadPage('payout-requests')" id="nav-payout-requests">
+        <i class="fas fa-money-check-dollar"></i><span>Payout Requests</span>
+      </div>
+      <div class="nav-item" onclick="loadPage('api-tokens')" id="nav-api-tokens">
+        <i class="fas fa-key"></i><span>API Tokens</span>
+      </div>
+    </div>
+
+    <div class="nav-group-header" onclick="toggleGroup('numbers-group')">
+      <span>NUMBERS</span><i class="fas fa-chevron-down"></i>
+    </div>
+    <div class="nav-group open" id="numbers-group">
+      <div class="nav-item" onclick="loadPage('my-numbers')" id="nav-my-numbers">
+        <i class="fas fa-mobile-screen"></i><span>Number Pool</span>
+      </div>
+      <div class="nav-item" onclick="loadPage('assign-numbers')" id="nav-assign-numbers">
+        <i class="fas fa-share-from-square"></i><span>Assign to Agent</span>
+      </div>
+      <div class="nav-item" onclick="loadPage('assign-to-client')" id="nav-assign-to-client">
+        <i class="fas fa-user-check"></i><span>Assign to Client</span>
+      </div>
+      <div class="nav-item" onclick="loadPage('transfer-history')" id="nav-transfer-history">
+        <i class="fas fa-list-check"></i><span>Transfer History</span>
+      </div>
+    </div>
+
+    <div class="nav-group-header" onclick="toggleGroup('account-group')">
+      <span>ACCOUNT</span><i class="fas fa-chevron-down"></i>
+    </div>
+    <div class="nav-group open" id="account-group">
+      <div class="nav-item" onclick="loadPage('profile')" id="nav-profile">
+        <i class="fas fa-user"></i><span>My Profile</span>
+      </div>
+      <div class="nav-item" onclick="loadPage('my-earnings')" id="nav-my-earnings">
+        <i class="fas fa-coins"></i><span>My Earnings</span>
+      </div>
+      <div class="nav-item" onclick="loadPage('payout-rates-view')" id="nav-payout-rates-view">
+        <i class="fas fa-percent"></i><span>My Payout Rates</span>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<div class="main-wrapper" id="main-wrapper">
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="menu-toggle" onclick="toggleSidebar()"><i class="fas fa-bars"></i></button>
+      <div class="breadcrumb" id="breadcrumb">Dashboard</div>
+    </div>
+    <div class="topbar-right">
+      <div class="topbar-stat">
+        <span class="pulse-dot"></span>
+        <span id="live-stat">Live</span>
+      </div>
+      <button class="topbar-btn" onclick="toggleTheme()"><i class="fas fa-circle-half-stroke" id="theme-icon"></i></button>
+      <div class="topbar-avatar" id="mgr-topbar">
+        <i class="fas fa-user-tie"></i>
+        <span id="mgr-username">Manager</span>
+        <span class="manager-badge">MGR</span>
+      </div>
+      <button class="topbar-btn" onclick="doLogout()" title="Logout" style="color:var(--red-light)">
+        <i class="fas fa-right-from-bracket"></i>
+      </button>
+    </div>
+  </header>
+  <main class="page-content" id="page-content"></main>
+</div>
+
+<div class="toast-container" id="toast-container"></div>
+<div class="modal-overlay" id="modal-overlay" onclick="closeModal()">
+  <div class="modal" id="modal" onclick="event.stopPropagation()">
+    <div class="modal-header">
+      <h3 id="modal-title">Modal</h3>
+      <button onclick="closeModal()"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="modal-body" id="modal-body"></div>
+  </div>
+</div>
+
+<script src="/static/js/manager.js"></script>
+<script src="/static/js/manager_features.js"></script>
+</body>
+</html>

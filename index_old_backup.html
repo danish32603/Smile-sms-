@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Panel — RTX SMS</title>
+<link rel="icon" type="image/jpeg" href="/static/img/rtx-logo.jpg">
+<link rel="stylesheet" href="/static/css/style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+<!-- Sidebar -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-brand">
+    <img src="/static/img/rtx-logo.jpg" class="brand-logo" alt="RTX SMS">
+    <div class="brand-text-wrap">
+      <span class="brand-text">RTX <strong>SMS</strong></span>
+      <span class="brand-role" id="brand-role"></span>
+    </div>
+    <button class="sidebar-close" onclick="toggleSidebar()"><i class="fas fa-times"></i></button>
+  </div>
+
+  <div class="sidebar-nav">
+
+    <!-- Dashboard -->
+    <div class="nav-item" onclick="loadPage('dashboard')" id="nav-dashboard">
+      <i class="fas fa-gauge-high"></i><span>Dashboard</span>
+    </div>
+
+    <!-- NUMBERS GROUP -->
+    <div class="nav-group-header" onclick="toggleGroup('numbers-group')">
+      <span>NUMBERS GROUP</span><i class="fas fa-chevron-down"></i>
+    </div>
+    <div class="nav-group open" id="numbers-group">
+      <div class="nav-item" onclick="loadPage('my-numbers')" id="nav-my-numbers"><i class="fas fa-mobile-screen"></i><span>My Numbers</span></div>
+      <div class="nav-item" onclick="loadPage('bulk-allocation')" id="nav-bulk-allocation"><i class="fas fa-plus"></i><span>Bulk Allocation</span></div>
+      <div class="nav-item" onclick="loadPage('allocation-history')" id="nav-allocation-history"><i class="fas fa-file-lines"></i><span>Allocation History</span></div>
+      <div class="nav-item" onclick="loadPage('sms-ranges')" id="nav-sms-ranges"><i class="fas fa-layer-group"></i><span>SMS Ranges</span></div>
+      <div class="nav-item" onclick="loadPage('sms-rate-card')" id="nav-sms-rate-card"><i class="fas fa-dollar-sign"></i><span>SMS Rate Card</span></div>
+      <div class="nav-item" onclick="loadPage('search-access')" id="nav-search-access"><i class="fas fa-magnifying-glass"></i><span>Search Access</span></div>
+      <div class="nav-item" onclick="loadPage('live-access')" id="nav-live-access"><i class="fas fa-eye"></i><span>Live Access</span></div>
+      <div class="nav-item" onclick="loadPage('upload-numbers')" id="nav-upload-numbers"><i class="fas fa-cloud-arrow-up"></i><span>Upload Numbers</span></div>
+      <div class="nav-item" onclick="loadPage('blacklist-management')" id="nav-blacklist-management"><i class="fas fa-ban"></i><span>Blacklist Management</span></div>
+      <div class="nav-item" onclick="loadPage('revoke-numbers')" id="nav-revoke-numbers"><i class="fas fa-rotate-right"></i><span>Revoke Numbers</span></div>
+      <div class="nav-item" onclick="loadPage('transfer-numbers')" id="nav-transfer-numbers"><i class="fas fa-right-left"></i><span>Transfer Numbers</span></div>
+      <div class="nav-item" onclick="loadPage('number-transfers-log')" id="nav-number-transfers-log"><i class="fas fa-list-check"></i><span>Transfer History</span></div>
+      <div class="nav-item" onclick="loadPage('test-numbers')" id="nav-test-numbers"><i class="fas fa-terminal"></i><span>Test Numbers</span></div>
+      <div class="nav-item" onclick="loadPage('sms-test-panel')" style="color:var(--accent);"><i class="fas fa-vial"></i><span>SMS Test Panel</span></div>
+      <div class="nav-item" onclick="loadPage('test-panel-numbers')" id="nav-test-panel-numbers"><i class="fas fa-mobile-screen"></i><span>Test Panel Numbers</span></div>
+      <div class="nav-item" onclick="loadPage('test-panel-accounts')" id="nav-test-panel-accounts"><i class="fas fa-user-shield"></i><span>Test Panel Accounts</span></div>
+    </div>
+
+    <!-- SMS GROUP -->
+    <div class="nav-group-header" onclick="toggleGroup('sms-group')">
+      <span>SMS GROUP</span><i class="fas fa-chevron-down"></i>
+    </div>
+    <div class="nav-group open" id="sms-group">
+      <div class="nav-item" onclick="loadPage('my-sms')" id="nav-my-sms"><i class="fas fa-comment-sms"></i><span>My SMS</span></div>
+      <div class="nav-item" onclick="loadPage('profit-stats')" id="nav-profit-stats"><i class="fas fa-dollar-sign"></i><span>Profit Stats</span></div>
+      <div class="nav-item" onclick="loadPage('live-otp-feed')" id="nav-live-otp-feed">
+        <i class="fas fa-bell"></i><span>Live OTP Feed</span>
+        <span class="nav-badge live">●</span>
+      </div>
+      <div class="nav-item" onclick="loadPage('sms-analytics')" id="nav-sms-analytics"><i class="fas fa-chart-line"></i><span>SMS Analytics</span></div>
+      <div class="nav-item" onclick="loadPage('search-sms')" id="nav-search-sms"><i class="fas fa-magnifying-glass"></i><span>Search SMS</span></div>
+      <div class="nav-item" onclick="loadPage('delivery-logs')" id="nav-delivery-logs"><i class="fas fa-file-lines"></i><span>Delivery Logs</span></div>
+      <div class="nav-item" onclick="loadPage('failed-sms')" id="nav-failed-sms"><i class="fas fa-xmark"></i><span>Failed SMS</span></div>
+      <div class="nav-item" onclick="loadPage('live-traffic')" id="nav-live-traffic"><i class="fas fa-chart-line"></i><span>Live Traffic</span></div>
+    </div>
+
+    <!-- SMPP SERVER -->
+    <div class="nav-group-header" onclick="toggleGroup('smpp-group')">
+      <span>SMPP SERVER</span><i class="fas fa-chevron-down"></i>
+    </div>
+    <div class="nav-group open" id="smpp-group">
+      <div class="nav-item" onclick="loadPage('smpp-dashboard')" id="nav-smpp-dashboard"><i class="fas fa-grid-2"></i><span>Dashboard</span></div>
+      <div class="nav-item" onclick="loadPage('smpp-accounts')" id="nav-smpp-accounts"><i class="fas fa-users"></i><span>SMPP Accounts</span></div>
+      <div class="nav-item" onclick="loadPage('cr-api-panels')" id="nav-cr-api-panels"><i class="fas fa-link"></i><span>CR API Connected Panel</span></div>
+      <div class="nav-item" onclick="loadPage('smpp-sessions')" id="nav-smpp-sessions"><i class="fas fa-eye"></i><span>SMPP Sessions</span></div>
+      <div class="nav-item" onclick="loadPage('connected-clients')" id="nav-connected-clients"><i class="fas fa-rotate-right"></i><span>Connected Clients</span></div>
+      <div class="nav-item" onclick="loadPage('dlr-monitor')" id="nav-dlr-monitor"><i class="fas fa-file-lines"></i><span>DLR Monitor</span></div>
+      <div class="nav-item" onclick="loadPage('throughput-monitor')" id="nav-throughput-monitor"><i class="fas fa-chart-line"></i><span>Throughput Monitor</span></div>
+      <div class="nav-item" onclick="loadPage('smpp-security')" id="nav-smpp-security"><i class="fas fa-shield"></i><span>Security Center</span></div>
+      <div class="nav-item" onclick="loadPage('connection-logs')" id="nav-connection-logs"><i class="fas fa-file-lines"></i><span>Connection Logs</span></div>
+    </div>
+
+    <!-- REQUESTS GROUP -->
+    <div class="nav-group-header" onclick="toggleGroup('requests-group')">
+      <span>REQUESTS GROUP</span><i class="fas fa-chevron-down"></i>
+    </div>
+    <div class="nav-group open" id="requests-group">
+      <div class="nav-item" onclick="loadPage('registration-requests')" id="nav-registration-requests"><i class="fas fa-user-plus"></i><span>Registration Requests</span></div>
+      <div class="nav-item" onclick="loadPage('payout-requests')" id="nav-payout-requests"><i class="fas fa-wallet"></i><span>Payout Requests</span></div>
+    </div>
+
+    <!-- MANAGEMENT GROUP -->
+    <div class="nav-group-header" onclick="toggleGroup('mgmt-group')">
+      <span>MANAGEMENT GROUP</span><i class="fas fa-chevron-down"></i>
+    </div>
+    <div class="nav-group open" id="mgmt-group">
+      <div class="nav-item" onclick="loadPage('users')" id="nav-users"><i class="fas fa-users"></i><span>Users</span></div>
+      <div class="nav-item" onclick="loadPage('managers')" id="nav-managers"><i class="fas fa-user-tie"></i><span>Managers</span></div>
+      <div class="nav-item" onclick="loadPage('agents')" id="nav-agents"><i class="fas fa-user-secret"></i><span>Agents</span></div>
+      <div class="nav-item" onclick="window.open('/agent','_blank')" id="nav-agent-panel" style="color:var(--accent);"><i class="fas fa-arrow-up-right-from-square"></i><span>Agent Panel ↗</span></div>
+      <div class="nav-item" onclick="loadPage('clients')" id="nav-clients"><i class="fas fa-user-group"></i><span>Clients</span></div>
+      <div class="nav-item" onclick="loadPage('hierarchy')" id="nav-hierarchy"><i class="fas fa-sitemap"></i><span>Hierarchy View</span></div>
+      <div class="nav-item" onclick="loadPage('account-balances')" id="nav-account-balances"><i class="fas fa-wallet"></i><span>Account Balances</span></div>
+      <div class="nav-item" onclick="loadPage('audit-logs')" id="nav-audit-logs"><i class="fas fa-shield"></i><span>Audit Logs</span></div>
+      <div class="nav-item" onclick="loadPage('login-activity')" id="nav-login-activity"><i class="fas fa-user-clock"></i><span>Login Activity</span></div>
+      <div class="nav-item" onclick="loadPage('business-reports')" id="nav-business-reports"><i class="fas fa-file-lines"></i><span>Business Reports</span></div>
+      <div class="nav-item" onclick="loadPage('permissions')" id="nav-permissions"><i class="fas fa-key"></i><span>Permissions</span></div>
+    </div>
+
+    <!-- HTTP PROVIDERS -->
+    <div class="nav-group-header" onclick="toggleGroup('http-group')">
+      <span>HTTP PROVIDERS</span><i class="fas fa-chevron-down"></i>
+    </div>
+    <div class="nav-group open" id="http-group">
+      <div class="nav-item" onclick="loadPage('http-overview')" id="nav-http-overview"><i class="fas fa-file-lines"></i><span>Overview &amp; Setup</span></div>
+      <div class="nav-item" onclick="loadPage('standard-webhook')" id="nav-standard-webhook"><i class="fas fa-share-nodes"></i><span>Standard Webhook</span></div>
+      <div class="nav-item" onclick="loadPage('custom-postback')" id="nav-custom-postback"><i class="fas fa-rotate-right"></i><span>Custom Postback</span></div>
+      <div class="nav-item" onclick="loadPage('field-mapping')" id="nav-field-mapping"><i class="fas fa-layer-group"></i><span>Field Mapping Guide</span></div>
+      <div class="nav-item" onclick="loadPage('test-endpoint')" id="nav-test-endpoint"><i class="fas fa-terminal"></i><span>Test Endpoint</span></div>
+    </div>
+
+    <!-- API GROUP -->
+    <div class="nav-group-header" onclick="toggleGroup('api-group')">
+      <span>API GROUP</span><i class="fas fa-chevron-down"></i>
+    </div>
+    <div class="nav-group open" id="api-group">
+      <div class="nav-item" onclick="loadPage('api-tokens')" id="nav-api-tokens"><i class="fas fa-key"></i><span>API Tokens</span></div>
+      <div class="nav-item" onclick="loadPage('api-playground')" id="nav-api-playground"><i class="fas fa-terminal"></i><span>API Playground</span></div>
+      <div class="nav-item" onclick="loadPage('live-test')" id="nav-live-test"><i class="fas fa-paper-plane"></i><span>Live Test</span></div>
+      <div class="nav-item" onclick="loadPage('webhook-config')" id="nav-webhook-config"><i class="fas fa-share-nodes"></i><span>Webhook Config</span></div>
+      <div class="nav-item" onclick="loadPage('documentation')" id="nav-documentation"><i class="fas fa-file-lines"></i><span>Documentation</span></div>
+    </div>
+
+    <!-- COMMUNICATION -->
+    <div class="nav-group-header" onclick="toggleGroup('comm-group')">
+      <span>COMMUNICATION</span><i class="fas fa-chevron-down"></i>
+    </div>
+    <div class="nav-group open" id="comm-group">
+      <div class="nav-item" onclick="loadPage('announcements')" id="nav-announcements"><i class="fas fa-bell"></i><span>News &amp; Announcements</span></div>
+      <div class="nav-item" onclick="loadPage('support-tickets')" id="nav-support-tickets"><i class="fas fa-circle-question"></i><span>Support Tickets</span></div>
+    </div>
+
+    <!-- ACCOUNT -->
+    <div class="nav-group-header" onclick="toggleGroup('account-group')">
+      <span>ACCOUNT</span><i class="fas fa-chevron-down"></i>
+    </div>
+    <div class="nav-group open" id="account-group">
+      <div class="nav-item" onclick="loadPage('my-profile')" id="nav-my-profile"><i class="fas fa-user"></i><span>My Profile</span></div>
+      <div class="nav-item" onclick="loadPage('my-payouts')" id="nav-my-payouts"><i class="fas fa-wallet"></i><span>My Payouts</span></div>
+    </div>
+
+    <!-- SECURITY CENTER -->
+    <div class="nav-group-header" onclick="toggleGroup('security-group')">
+      <span>SECURITY CENTER</span><i class="fas fa-chevron-down"></i>
+    </div>
+    <div class="nav-group open" id="security-group">
+      <div class="nav-item" onclick="loadPage('firewall-dashboard')" id="nav-firewall-dashboard"><i class="fas fa-shield-halved"></i><span>Firewall Dashboard</span></div>
+      <div class="nav-item" onclick="loadPage('blocked-ips')" id="nav-blocked-ips"><i class="fas fa-ban"></i><span>Blocked IPs</span></div>
+      <div class="nav-item" onclick="loadPage('firewall-events')" id="nav-firewall-events"><i class="fas fa-file-lines"></i><span>Firewall Events</span></div>
+      <div class="nav-item" onclick="loadPage('rate-limits')" id="nav-rate-limits"><i class="fas fa-lock"></i><span>Rate Limits</span></div>
+    </div>
+
+    <!-- SETTINGS GROUP -->
+    <div class="nav-group-header" onclick="toggleGroup('settings-group')">
+      <span>SETTINGS GROUP</span><i class="fas fa-chevron-down"></i>
+    </div>
+    <div class="nav-group open" id="settings-group">
+      <div class="nav-item" onclick="loadPage('general-settings')" id="nav-general-settings"><i class="fas fa-gear"></i><span>General Settings</span></div>
+      <div class="nav-item" onclick="loadPage('security-settings')" id="nav-security-settings"><i class="fas fa-lock"></i><span>Security</span></div>
+      <div class="nav-item" onclick="loadPage('smpp-settings')" id="nav-smpp-settings"><i class="fas fa-display"></i><span>SMPP Settings</span></div>
+      <div class="nav-item" onclick="loadPage('backup-restore')" id="nav-backup-restore"><i class="fas fa-rotate-right"></i><span>Backup &amp; Restore</span></div>
+      <div class="nav-item" onclick="loadPage('cli-manager')" id="nav-cli-manager"><i class="fas fa-terminal"></i><span>CLI Manager</span></div>
+      <div class="nav-item" onclick="loadPage('payout-rate-settings')" id="nav-payout-rate-settings"><i class="fas fa-percent"></i><span>OTP Payout Rates</span></div>
+    </div>
+
+  </div>
+</aside>
+
+<!-- Main Layout -->
+<div class="main-wrapper" id="main-wrapper">
+  <!-- Topbar -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="menu-toggle" onclick="toggleSidebar()"><i class="fas fa-bars"></i></button>
+      <div class="breadcrumb" id="breadcrumb">Dashboard</div>
+    </div>
+    <div class="topbar-right">
+      <button class="topbar-btn" onclick="openGlobalSearch()" title="Search"><i class="fas fa-magnifying-glass"></i></button>
+      <div class="topbar-stat">
+        <span class="pulse-dot"></span>
+        <span id="live-mps">— MPS</span>
+      </div>
+      <button class="topbar-btn" onclick="toggleTheme()"><i class="fas fa-circle-half-stroke" id="theme-icon"></i></button>
+      <div class="topbar-avatar" onclick="loadPage('my-profile')" id="topbar-user">
+        <i class="fas fa-user"></i>
+        <span>Admin</span>
+      </div>
+      <button class="topbar-btn" onclick="doLogout()" title="Logout" style="color:var(--red-light);">
+        <i class="fas fa-right-from-bracket"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- Page Content -->
+  <main class="page-content" id="page-content">
+    <!-- Pages injected here -->
+  </main>
+</div>
+
+<!-- Toast -->
+<div class="toast-container" id="toast-container"></div>
+
+<!-- Modal -->
+<div class="modal-overlay" id="modal-overlay" onclick="closeModal()">
+  <div class="modal" id="modal" onclick="event.stopPropagation()">
+    <div class="modal-header">
+      <h3 id="modal-title">Modal</h3>
+      <button onclick="closeModal()"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="modal-body" id="modal-body"></div>
+  </div>
+</div>
+
+<script>
+  // Auth guard — redirect to login if not authenticated
+  (function() {
+    if (sessionStorage.getItem('admin_logged_in') !== '1') {
+      window.location.href = '/login';
+    }
+  })();
+</script>
+<script src="/static/js/app.js"></script>
+<script src="/static/js/new_features.js"></script>
+</body>
+</html>

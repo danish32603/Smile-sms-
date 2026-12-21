@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manager Panel — SmileSMS</title>
+<link rel="icon" type="image/jpeg" href="/static/img/smilesms-logo.png">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/css/style.css">
+<link rel="stylesheet" href="/static/css/speed-panel.css">
+<link rel="stylesheet" href="/static/css/smilesms-modern.css">
+</head>
+<body class="light rmsui">
+
+<!-- ══ DESKTOP SIDEBAR ══════════════════════════════════════════ -->
+<aside class="zy-side" id="sidebar">
+  <div class="zy-side-head">
+    <div class="zy-avatar-lg"><img src="/static/img/smilesms-logo.png" alt="SmileSMS"></div>
+    <div class="zy-welcome">Welcome <span id="mgr-username-side">Manager</span></div>
+    <div class="zy-role" id="mgr-name-sub">Manager Panel</div>
+    <div class="zy-clock" id="zy-clock">—</div>
+  </div>
+  <nav class="zy-sidenav" id="zy-sidenav"></nav>
+  <div class="zy-side-foot"></div>
+</aside>
+
+<!-- ══ MAIN ═════════════════════════════════════════════════════ -->
+<div class="zy-main" id="main-wrapper">
+
+  <header class="zy-header">
+    <div class="zy-header-row">
+      <a class="zy-logo" onclick="loadPage('dashboard')" id="zy-logo"></a>
+      <div class="zy-head-right">
+        <button class="zy-hamb" onclick="zyToggleMenu()" title="Menu">
+          <span></span><span></span><span></span>
+        </button>
+        <div class="zy-user" onclick="zyToggleUser(event)">
+          <span id="mgr-username">Manager</span>
+          <span class="zy-dot"></span>
+          <img class="zy-ava-img" src="/static/img/icons/hdr_person.png" alt="">
+          <img class="zy-ava-caret" src="/static/img/icons/hdr_caret.png" alt="">
+        </div>
+        <div class="zy-user-menu" id="zy-user-menu">
+          <a onclick="loadPage('news')"><img src="/static/img/icons/mi_notif.png" alt=""> Notifications</a>
+          <a onclick="loadPage('profile')"><img src="/static/img/icons/mi_profile.png" alt=""> My Profile</a>
+          <a onclick="loadPage('my-earnings')"><img src="/static/img/icons/mi_activity.png" alt=""> My Activity</a>
+          <a class="zy-um-out" onclick="doLogout()"><img src="/static/img/icons/mi_logout.png" alt=""> Logout</a>
+        </div>
+      </div>
+    </div>
+    <div class="zy-mega" id="zy-mega"></div>
+  </header>
+
+  <div class="zy-body">
+    <div class="zy-crumb">
+      <a onclick="loadPage('dashboard')">Home</a><span class="zy-sep">»</span><span id="breadcrumb">SMS Dashboard</span>
+    </div>
+    <main class="page-content" id="page-content"></main>
+  </div>
+</div>
+
+
+<div class="toast-container" id="toast-container"></div>
+<div class="modal-overlay" id="modal-overlay" onclick="closeModal()">
+  <div class="modal" id="modal" onclick="event.stopPropagation()">
+    <div class="modal-header">
+      <h3 id="modal-title">Modal</h3>
+      <button onclick="closeModal()"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="modal-body" id="modal-body"></div>
+  </div>
+</div>
+
+<span id="live-stat" style="display:none"></span>
+
+<script src="/static/js/manager.js"></script>
+<script src="/static/js/manager_features.js"></script>
+<script src="/static/js/speed-panel.js"></script>
+<script src="/static/js/speed-kit.js"></script>
+<script src="/static/js/speed-pages.js"></script>
+<script src="/static/js/speed-url.js"></script>
+<script src="/static/js/speed-flash.js"></script>
+</body>
+</html>

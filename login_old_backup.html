@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RTX Login</title>
+<link rel="icon" type="image/jpeg" href="/static/img/rtx-logo.jpg">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --text:#1f2937; --muted:#6b7280; --border:#e5e7eb;
+  --purple:#6d28d9; --purple2:#8b5cf6; --danger:#dc2626; --success:#059669;
+}
+body{
+  min-height:100vh;
+  font-family:'Poppins',sans-serif;
+  background:radial-gradient(circle at top, #f8f5ff 0%, #ffffff 45%, #f3edff 100%);
+  overflow-x:hidden;
+}
+.screen{
+  position:fixed;
+  inset:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:24px;
+  background:radial-gradient(circle at top, #f8f5ff 0%, #ffffff 45%, #f3edff 100%);
+}
+.hidden{display:none !important;}
+
+.loader{
+  z-index:3;
+  overflow:hidden;
+}
+.loader::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:
+    radial-gradient(circle at center, rgba(109,40,217,.14), transparent 35%),
+    linear-gradient(135deg, rgba(255,255,255,.52), transparent 40%);
+}
+.loader-content{
+  position:relative;
+  z-index:2;
+  text-align:center;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:18px;
+}
+.loader-logo-wrap{
+  width:min(78vw, 340px);
+  height:min(78vw, 340px);
+  border-radius:50%;
+  padding:12px;
+  background:rgba(255,255,255,.55);
+  box-shadow:0 18px 50px rgba(109,40,217,.15);
+  backdrop-filter:blur(10px);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  position:relative;
+  overflow:hidden;
+}
+.loader-ring{
+  position:absolute;
+  inset:0;
+  border-radius:50%;
+  border:1px solid rgba(109,40,217,.14);
+  animation:pulse 2.6s ease-in-out infinite;
+}
+.logo-piece{
+  position:absolute;
+  inset:0;
+  border-radius:50%;
+  background-image:url('/static/img/rtx-logo.jpg');
+  background-size:cover;
+  background-repeat:no-repeat;
+  background-position:center;
+  transition:transform 1.8s cubic-bezier(.2,1,.2,1), opacity 1.8s ease;
+  will-change:transform, opacity;
+}
+.piece-1{clip-path:polygon(50% 0,100% 0,100% 50%,50% 50%);transform:translate(-120%,-120%) scale(.98);}
+.piece-2{clip-path:polygon(0 0,50% 0,50% 50%,0 50%);transform:translate(120%,-120%) scale(.98);}
+.piece-3{clip-path:polygon(0 50%,50% 50%,50% 100%,0 100%);transform:translate(-120%,120%) scale(.98);}
+.piece-4{clip-path:polygon(50% 50%,100% 50%,100% 100%,50% 100%);transform:translate(120%,120%) scale(.98);}
+.loader.join .piece-1,
+.loader.join .piece-2,
+.loader.join .piece-3,
+.loader.join .piece-4{
+  transform:translate(0,0) scale(1);
+  opacity:1;
+}
+.loader.split .piece-1{transform:translate(-170%,-170%) scale(.9);opacity:0;}
+.loader.split .piece-2{transform:translate(170%,-170%) scale(.9);opacity:0;}
+.loader.split .piece-3{transform:translate(-170%,170%) scale(.9);opacity:0;}
+.loader.split .piece-4{transform:translate(170%,170%) scale(.9);opacity:0;}
+
+.loader-title{
+  font-size:clamp(28px, 5vw, 54px);
+  font-weight:800;
+  animation:textColorShift 2.4s linear infinite;
+}
+@keyframes textColorShift{
+  0%{color:#8b5cf6;}
+  20%{color:#ec4899;}
+  40%{color:#00d9ff;}
+  60%{color:#5aff00;}
+  80%{color:#ff7a00;}
+  100%{color:#8b5cf6;}
+}
+.loader-subtitle{
+  color:var(--muted);
+  font-size:14px;
+  font-weight:500;
+}
+@keyframes pulse{
+  0%,100%{transform:scale(1);opacity:.65;}
+  50%{transform:scale(1.04);opacity:1;}
+}
+
+.login{
+  z-index:2;
+  position:fixed;
+  overflow:hidden;
+}
+.glow-orb{
+  position:absolute;
+  border-radius:50%;
+  filter:blur(110px);
+  opacity:.7;
+  z-index:0;
+  pointer-events:none;
+  animation:floatGlow 4s cubic-bezier(.45,0,.55,1) infinite, colorShift 3s ease-in-out infinite;
+  will-change:transform, background;
+}
+.glow-1{
+  width:65vw;height:65vw;
+  max-width:600px;max-height:600px;
+  top:-20%;left:-20%;
+  background:#8b5cf6;
+  animation-delay:0s, 0s;
+}
+.glow-2{
+  width:70vw;height:70vw;
+  max-width:650px;max-height:650px;
+  bottom:-25%;right:-25%;
+  background:#ec4899;
+  animation-delay:-3.5s, -4s;
+}
+.glow-3{
+  width:55vw;height:55vw;
+  max-width:520px;max-height:520px;
+  top:30%;right:-25%;
+  background:#22d3ee;
+  animation-delay:-7s, -8s;
+}
+.glow-4{
+  width:55vw;height:55vw;
+  max-width:520px;max-height:520px;
+  bottom:0%;left:-25%;
+  background:#facc15;
+  animation-delay:-10.5s, -12s;
+}
+@keyframes floatGlow{
+  0%{transform:translate(0,0) scale(1);}
+  25%{transform:translate(35px,-45px) scale(1.12);}
+  50%{transform:translate(0,-20px) scale(1.22);}
+  75%{transform:translate(-35px,-45px) scale(1.1);}
+  100%{transform:translate(0,0) scale(1);}
+}
+@keyframes colorShift{
+  0%{background:#8b5cf6;}
+  20%{background:#ec4899;}
+  40%{background:#f97316;}
+  60%{background:#22d3ee;}
+  80%{background:#facc15;}
+  100%{background:#8b5cf6;}
+}
+.card{position:relative;z-index:1;}
+
+.flower-container{
+  position:fixed;
+  inset:0;
+  z-index:50;
+  pointer-events:none;
+  overflow:hidden;
+}
+.flower{
+  position:absolute;
+  top:-60px;
+  font-size:26px;
+  animation:flowerFall linear forwards;
+}
+@keyframes flowerFall{
+  0%{transform:translateY(0) rotate(0deg); opacity:1;}
+  100%{transform:translateY(110vh) rotate(360deg); opacity:.9;}
+}
+.card{
+  width:min(100%, 520px);
+  background:#fff;
+  border-radius:30px;
+  box-shadow:0 18px 50px rgba(17,24,39,.14);
+  padding:34px 30px 24px;
+  border:1px solid #f3f4f6;
+  text-align:center;
+}
+.logo{
+  width:170px;
+  height:170px;
+  border-radius:50%;
+  object-fit:cover;
+  animation:logoGlow 2.4s linear infinite;
+}
+@keyframes logoGlow{
+  0%{box-shadow:0 0 0 5px #8b5cf6, 0 14px 34px rgba(139,92,246,.55);}
+  20%{box-shadow:0 0 0 5px #ec4899, 0 14px 34px rgba(236,72,153,.55);}
+  40%{box-shadow:0 0 0 5px #00d9ff, 0 14px 34px rgba(0,217,255,.55);}
+  60%{box-shadow:0 0 0 5px #5aff00, 0 14px 34px rgba(90,255,0,.55);}
+  80%{box-shadow:0 0 0 5px #ff7a00, 0 14px 34px rgba(255,122,0,.55);}
+  100%{box-shadow:0 0 0 5px #8b5cf6, 0 14px 34px rgba(139,92,246,.55);}
+}
+.content{
+  text-align:left;
+  margin-top:18px;
+}
+h2{
+  text-align:center;
+  font-size:30px;
+  font-weight:800;
+  animation:textColorShift 2.4s linear infinite;
+}
+.subtitle{
+  text-align:center;
+  color:var(--muted);
+  font-size:14px;
+  margin-top:8px;
+  margin-bottom:22px;
+}
+.field{margin-bottom:14px;}
+label{
+  display:block;
+  margin-bottom:7px;
+  font-size:12px;
+  font-weight:600;
+  color:#374151;
+}
+.input-box{position:relative;}
+.input-box .icon{
+  position:absolute;
+  left:15px;
+  top:50%;
+  transform:translateY(-50%);
+  color:#9ca3af;
+  font-size:14px;
+}
+input[type="text"], input[type="password"]{
+  width:100%;
+  height:50px;
+  border:1px solid var(--border);
+  border-radius:13px;
+  padding:0 16px 0 42px;
+  font-family:'Poppins',sans-serif;
+  font-size:13px;
+  outline:none;
+  color:var(--text);
+  background:#fff;
+}
+input:focus{
+  border-color:var(--purple);
+  box-shadow:0 0 0 4px rgba(109,40,217,.10);
+}
+.toggle-btn{
+  position:absolute;
+  right:8px;
+  top:50%;
+  transform:translateY(-50%);
+  width:32px;
+  height:32px;
+  border:none;
+  background:transparent;
+  color:#9ca3af;
+  cursor:pointer;
+  display:grid;
+  place-items:center;
+  border-radius:50%;
+}
+.signin-btn{
+  width:100%;
+  height:52px;
+  margin-top:16px;
+  border:none;
+  border-radius:13px;
+  color:#fff;
+  font-family:'Poppins',sans-serif;
+  font-size:15px;
+  font-weight:700;
+  cursor:pointer;
+  background:linear-gradient(135deg,var(--purple),var(--purple2));
+  box-shadow:0 14px 22px rgba(109,40,217,.20);
+}
+.form-message{
+  min-height:22px;
+  margin-top:8px;
+  font-size:12px;
+  font-weight:600;
+  color:var(--danger);
+}
+.form-message.success{color:var(--success);}
+
+.footer{
+  margin-top:16px;
+  font-size:11px;
+  color:#111827;
+  text-align:center;
+  letter-spacing:1px;
+  font-weight:600;
+}
+.footer .brand{
+  background:linear-gradient(135deg,var(--purple),var(--purple2));
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  background-clip:text;
+}
+
+.welcome{
+  z-index:1;
+  text-align:center;
+}
+.welcome-box{
+  width:min(100%, 620px);
+  background:#fff;
+  border-radius:32px;
+  padding:42px 28px;
+  box-shadow:0 18px 50px rgba(17,24,39,.14);
+  border:1px solid #f3f4f6;
+}
+.welcome-box img{
+  width:180px;
+  height:180px;
+  border-radius:50%;
+  object-fit:cover;
+  box-shadow:0 14px 30px rgba(109,40,217,.10);
+}
+.welcome-box h1{
+  margin-top:18px;
+  font-size:clamp(28px, 5vw, 52px);
+  font-weight:800;
+  animation:textColorShift 2.4s linear infinite;
+}
+.welcome-box p{
+  margin-top:10px;
+  color:var(--muted);
+  font-size:14px;
+}
+
+@media (max-width:520px){
+  .card{padding:24px 16px 16px;border-radius:22px;}
+  h2{font-size:22px;}
+  .logo{width:140px;height:140px;}
+  .welcome-box{padding:28px 16px;}
+  .welcome-box img{width:140px;height:140px;}
+}
+</style>
+</head>
+<body>
+
+<div class="screen loader" id="loader">
+  <div class="loader-content">
+    <div class="loader-logo-wrap">
+      <div class="loader-ring"></div>
+      <div class="logo-piece piece-1"></div>
+      <div class="logo-piece piece-2"></div>
+      <div class="logo-piece piece-3"></div>
+      <div class="logo-piece piece-4"></div>
+    </div>
+    <div class="loader-title">Welcome to RTX</div>
+    <div class="loader-subtitle">Loading secure access...</div>
+  </div>
+</div>
+
+<main class="screen login hidden" id="loginScreen">
+  <div class="glow-orb glow-1"></div>
+  <div class="glow-orb glow-2"></div>
+  <div class="glow-orb glow-3"></div>
+  <div class="glow-orb glow-4"></div>
+  <section class="card">
+    <img class="logo" src="/static/img/rtx-logo.jpg" alt="RTX Logo">
+    <div class="content">
+      <h2>Sign In</h2>
+      <p class="subtitle">Please enter your details to continue.</p>
+
+      <form id="loginForm" novalidate>
+        <div class="field">
+          <label for="username">Username</label>
+          <div class="input-box">
+            <i class="fa-solid fa-user icon"></i>
+            <input type="text" id="username" placeholder="Enter username">
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="password">Password</label>
+          <div class="input-box">
+            <i class="fa-solid fa-lock icon"></i>
+            <input type="password" id="password" placeholder="Enter password">
+            <button type="button" class="toggle-btn" id="togglePassword" aria-label="Show password">
+              <i class="fa-solid fa-eye"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="captcha">Captcha: <span id="captchaText"></span></label>
+          <div class="input-box">
+            <i class="fa-solid fa-shield-halved icon"></i>
+            <input type="text" id="captcha" placeholder="Answer">
+          </div>
+        </div>
+
+        <div class="form-message" id="formMessage"></div>
+        <button type="submit" class="signin-btn">Login</button>
+      </form>
+
+      <div class="footer">© 2026 <span class="brand">ROYAL MESSAGING SERVICE</span> All rights reserved</div>
+    </div>
+  </section>
+</main>
+
+<div class="screen welcome hidden" id="welcomeScreen">
+  <div class="welcome-box">
+    <img src="/static/img/rtx-logo.jpg" alt="RTX Logo">
+    <h1>Welcome to RTX</h1>
+    <p>Redirecting to your dashboard...</p>
+  </div>
+</div>
+
+<script>
+const loader = document.getElementById('loader');
+const loginScreen = document.getElementById('loginScreen');
+const welcomeScreen = document.getElementById('welcomeScreen');
+const loginForm = document.getElementById('loginForm');
+const togglePassword = document.getElementById('togglePassword');
+const password = document.getElementById('password');
+const passwordIcon = togglePassword.querySelector('i');
+const captchaText = document.getElementById('captchaText');
+const captchaInput = document.getElementById('captcha');
+const formMessage = document.getElementById('formMessage');
+
+let correctAnswer = 0;
+
+function generateCaptcha() {
+  const a = Math.floor(Math.random() * 9) + 1;
+  const b = Math.floor(Math.random() * 9) + 1;
+  correctAnswer = a + b;
+  captchaText.textContent = `${a} + ${b}`;
+  captchaInput.value = '';
+}
+
+function showLogin() {
+  loader.classList.add('hidden');
+  loginScreen.classList.remove('hidden');
+}
+
+function showWelcome() {
+  loginScreen.classList.add('hidden');
+  welcomeScreen.classList.remove('hidden');
+}
+
+function runLoaderAnimation() {
+  loader.classList.remove('hidden', 'split');
+  loader.classList.add('join');
+  setTimeout(() => {
+    loader.classList.add('split');
+    showLogin();
+  }, 1800);
+}
+
+togglePassword.addEventListener('click', () => {
+  const isHidden = password.type === 'password';
+  password.type = isHidden ? 'text' : 'password';
+  passwordIcon.className = isHidden ? 'fa-solid fa-eye-slash' : 'fa-solid fa-eye';
+});
+
+function spawnFlowers() {
+  const container = document.createElement('div');
+  container.className = 'flower-container';
+  document.body.appendChild(container);
+
+  const emojis = ['🌸','🌺','🌷','🌹','💐','🌻','🌼','🪷','🥀','🌾'];
+  const total = 80;
+
+  for (let i = 0; i < total; i++) {
+    setTimeout(() => {
+      const flower = document.createElement('div');
+      flower.className = 'flower';
+      flower.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+      flower.style.left = Math.random() * 100 + 'vw';
+      flower.style.fontSize = (18 + Math.random() * 16) + 'px';
+      const duration = 3 + Math.random() * 2.5;
+      flower.style.animationDuration = duration + 's';
+      container.appendChild(flower);
+      setTimeout(() => flower.remove(), duration * 1000);
+    }, i * 50);
+  }
+
+  setTimeout(() => container.remove(), total * 50 + 6000);
+}
+
+loginForm.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  formMessage.classList.remove('success');
+  formMessage.textContent = '';
+  const u = document.getElementById('username').value.trim();
+  const p = password.value.trim();
+  const c = captchaInput.value.trim();
+
+  if (!u || !p || !c) {
+    formMessage.textContent = 'Please complete all fields.';
+    return;
+  }
+
+  if (Number(c) !== correctAnswer) {
+    formMessage.textContent = 'Invalid captcha. Please try again.';
+    generateCaptcha();
+    return;
+  }
+
+  const submitBtn = loginForm.querySelector('.signin-btn');
+  submitBtn.disabled = true;
+  submitBtn.textContent = 'Signing in...';
+
+  try {
+    const response = await fetch('/api/auth/login', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ username: u, password: p })
+    });
+    const data = await response.json();
+
+    if (response.ok && data.success) {
+      sessionStorage.setItem('admin_logged_in', '1');
+      sessionStorage.setItem('admin_user', JSON.stringify(data));
+      formMessage.classList.add('success');
+      formMessage.textContent = 'Login successful.';
+      spawnFlowers();
+      const ROLE_URL = { 'Admin': '/ints/admin/SMSDashboard', 'Manager': '/ints/manager/SMSDashboard',
+                        'Agent': '/ints/agent/SMSDashboard', 'Client': '/ints/client/SMSDashboard',
+                        'Reseller': '/ints/client/SMSDashboard' };
+      const target = data.role === 'TestPanel' ? '/ints/test' : (ROLE_URL[data.role] || '/dashboard');
+      setTimeout(() => {
+        showWelcome();
+        setTimeout(() => { window.location.href = target; }, 900);
+      }, 500);
+      return;
+    }
+    throw new Error(data.detail || 'Invalid username or password');
+  } catch (err) {
+    formMessage.textContent = err.message || 'Login failed. Please check your credentials.';
+    generateCaptcha();
+  } finally {
+    submitBtn.disabled = false;
+    submitBtn.textContent = 'Login';
+  }
+});
+
+window.addEventListener('load', () => {
+  // Already logged in? Skip straight to the dashboard — no need to
+  // watch the loader/login screens again.
+  if (sessionStorage.getItem('admin_logged_in') === '1') {
+    let role = '';
+    try { role = JSON.parse(sessionStorage.getItem('admin_user') || '{}').role; } catch (e) {}
+    const ROLE_URL = { 'Admin': '/ints/admin/SMSDashboard', 'Manager': '/ints/manager/SMSDashboard',
+                      'Agent': '/ints/agent/SMSDashboard', 'Client': '/ints/client/SMSDashboard',
+                      'Reseller': '/ints/client/SMSDashboard' };
+    window.location.href = role === 'TestPanel' ? '/ints/test' : (ROLE_URL[role] || '/dashboard');
+    return;
+  }
+  generateCaptcha();
+  runLoaderAnimation();
+});
+</script>
+
+</body>
+</html>

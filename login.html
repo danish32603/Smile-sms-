@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SmileSMS — Secure Login</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%238e2de2'/%3E%3Cstop offset='1' stop-color='%234a00e0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='20' fill='%23111'/%3E%3Cpath d='M55 8 L28 55 H46 L38 92 L74 42 H54 Z' fill='url(%23g)'/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{ --blue:#3b74f2; --blue-dark:#2c5de0; --navy:#1b2838; --muted:#8b93a1;
+       --field-border:#edf0f5; --bg:#e6ecf9; --card:#f8f9fd; }
+body{ min-height:100vh; font-family:'Poppins',sans-serif; color:var(--navy);
+      background:var(--bg); overflow-x:hidden; }
+.screen{ position:relative; min-height:100vh; display:flex; align-items:center;
+         justify-content:center; padding:22px; background:var(--bg); }
+.hidden{display:none !important;}
+
+.card{
+  width:100%; max-width:440px; background:var(--card); border-radius:24px;
+  box-shadow:0 4px 30px rgba(30,60,120,.08);
+  display:flex; flex-direction:column; align-items:center;
+  padding:26px 30px 22px; }
+
+.logo-mark{ width:160px; height:auto; object-fit:contain; margin:0 0 8px; }
+.content{ width:100%; }
+
+h2{ text-align:center; font-size:22px; font-weight:800; color:var(--navy);
+    margin-bottom:4px; }
+.subtitle{ display:block; text-align:center; font-size:13px; color:var(--muted);
+  margin-bottom:16px; }
+.subtitle .link{ color:var(--blue); font-weight:600; }
+
+.field{ margin-bottom:12px; }
+.field>label{ display:none; }
+.input-box{
+  display:flex; align-items:center; gap:12px; background:#fff;
+  border:1px solid var(--field-border); border-radius:14px; padding:0 16px; height:46px;
+  box-shadow:0 1px 2px rgba(20,30,60,.03); }
+.input-box .icon{ color:var(--blue); font-size:15px; width:16px; text-align:center; }
+.input-box input{
+  flex:1; border:none; background:transparent; outline:none;
+  font-size:14px; color:var(--navy); font-family:'Poppins',sans-serif; }
+.input-box input::placeholder{ color:#a7afbd; }
+.toggle-btn{ border:none; background:transparent; color:#a7afbd; cursor:pointer; font-size:15px; }
+
+.captcha-row{ display:flex; flex-wrap:wrap; align-items:center; gap:8px 12px; margin:0 0 14px; }
+.captcha-q{
+  flex:1 1 150px; min-width:0; display:flex; align-items:center; height:42px; padding:0 2px;
+  background:transparent; border:none;
+  font-size:14px; font-weight:600; color:var(--navy); white-space:normal; overflow:visible; }
+.captcha-a{
+  flex:1 1 110px; min-width:0; width:100%; height:42px; border:1px solid var(--field-border); border-radius:14px;
+  background:#fff; padding:0 14px; font-size:14px; outline:none; color:var(--navy);
+  font-family:'Poppins',sans-serif; }
+.captcha-a::placeholder{ color:#a7afbd; }
+.captcha-refresh{ display:none; }
+
+.form-message{ min-height:14px; text-align:center; color:#c0392b;
+  font-size:12px; margin-bottom:8px; font-weight:500; }
+.form-message.success{ color:#2e8b3d; }
+
+.signin-btn{
+  width:100%; height:46px; border:none; border-radius:14px; cursor:pointer;
+  background:linear-gradient(180deg,var(--blue),var(--blue-dark)); color:#fff;
+  font-size:15px; font-weight:700; letter-spacing:.5px; font-family:'Poppins',sans-serif;
+  display:flex; align-items:center; justify-content:center; gap:10px;
+  box-shadow:0 10px 22px rgba(59,116,242,.3);
+  transition:filter .15s; }
+.signin-btn:hover{ filter:brightness(1.05); }
+.signin-btn:disabled{ opacity:.7; cursor:default; }
+.signin-btn i{ display:none; }
+
+.divider{ display:flex; align-items:center; gap:12px; margin:16px 0 10px;
+  color:transparent; font-size:0; }
+.divider::before,.divider::after{ content:''; flex:1; height:1px; background:var(--field-border); }
+
+.shield-icon{ display:flex; justify-content:center; align-items:center; margin:-10px 0 12px;
+  color:#fff; font-size:14px; width:30px; height:30px; border-radius:9px;
+  background:linear-gradient(180deg,var(--blue),var(--blue-dark)); margin-left:auto; margin-right:auto; }
+
+.badges{ display:flex; align-items:center; justify-content:center;
+  gap:8px; padding:0; margin-bottom:14px; flex-wrap:wrap; }
+.badge{ display:flex; flex-direction:row; align-items:center; gap:5px;
+  font-size:12px; color:var(--navy); font-weight:500; text-align:center; }
+.badge i{ color:var(--blue); font-size:12px; }
+.badge-dot{ color:#c3c9d4; font-size:12px; }
+
+.footer{ text-align:center; font-size:12px; color:var(--muted); }
+.footer .brand{ color:var(--blue); font-weight:700; }
+
+.flower-container{ position:fixed; inset:0; pointer-events:none; z-index:9999; overflow:hidden; }
+.flower{ position:absolute; top:-40px; animation:fall linear forwards; }
+@keyframes fall{ to{ transform:translateY(105vh) rotate(360deg); opacity:.9; } }
+
+@media(max-width:380px){
+  .logo-mark{ width:130px; }
+  h2{ font-size:19px; }
+  .card{ padding:22px 18px 18px; }
+  .captcha-q{ font-size:13px; flex-basis:100%; }
+  .captcha-a{ flex-basis:100%; }
+}
+
+/* SmileSMS premium white login */
+:root{--blue:#6258e8;--blue-dark:#3d76e8;--navy:#202744;--muted:#8790a5;--field-border:#e7eaf3;--bg:#f7f8fc;--card:#fff;}
+body,.screen{background:radial-gradient(ellipse at 15% 12%,rgba(99,102,241,.10),transparent 36%),radial-gradient(ellipse at 88% 86%,rgba(14,165,233,.10),transparent 34%),#f8f9fd;}
+.card{max-width:420px;padding:34px 34px 26px;border:1px solid #edf0f7;border-radius:28px;box-shadow:0 24px 70px rgba(35,48,95,.12);position:relative;overflow:hidden;}
+.card:before{content:"";position:absolute;top:0;left:0;right:0;height:5px;background:linear-gradient(90deg,#31b8cf,#6258e8,#a855f7);}
+.logo-mark{width:220px;max-height:95px;object-fit:contain;margin:0 auto 10px;}
+h2{font-size:25px;letter-spacing:-.6px;margin:4px 0 1px;}
+.subtitle{font-size:13px;letter-spacing:1.8px;text-transform:uppercase;color:#6258e8;font-weight:700;margin-bottom:25px;}
+.field{margin-bottom:15px}.input-box{height:52px;border-radius:15px;border-color:#e8ebf3;background:#fbfcff;transition:.2s;}
+.input-box:focus-within,.captcha-a:focus{border-color:#7770ef;box-shadow:0 0 0 4px rgba(99,88,232,.10);background:#fff;}
+.input-box .icon{color:#7770e9}.input-box input{font-size:14px;}
+.captcha-row{gap:10px;margin:4px 0 16px}.captcha-q{height:48px;justify-content:center;border:1px dashed #c9c8f5;border-radius:14px;background:#f5f4ff;color:#4b45b7;font-size:16px;flex-basis:130px;}
+.captcha-a{height:48px;border-radius:14px;background:#fbfcff;}
+.signin-btn{height:52px;border-radius:15px;background:linear-gradient(105deg,#6258e8,#397fe8 65%,#16a6c4);box-shadow:0 12px 24px rgba(83,98,224,.27);font-size:14px;letter-spacing:1px;}
+.signin-btn:hover{transform:translateY(-1px);filter:brightness(1.04);}.footer{margin-top:18px;font-size:11px;color:#9aa2b4}.footer .brand{color:#6258e8;}
+@media(max-width:480px){.card{padding:30px 22px 23px;border-radius:23px}.logo-mark{width:190px;}}
+</style>
+</head>
+<body>
+
+<main class="screen login" id="loginScreen">
+  <section class="card">
+    <img class="logo-mark" src="/static/img/smilesms-logo.png" alt="SmileSMS">
+    <div class="content">
+      <h2>Welcome Back</h2>
+      <div class="subtitle">SmileSMS</div>
+
+      <form id="loginForm" novalidate>
+        <div class="field">
+          <div class="input-box">
+            <i class="fa-solid fa-user icon"></i>
+            <input type="text" id="username" placeholder="User name">
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="input-box">
+            <i class="fa-solid fa-lock icon"></i>
+            <input type="password" id="password" placeholder="Password">
+            <button type="button" class="toggle-btn" id="togglePassword" aria-label="Show password">
+              <i class="fa-solid fa-eye"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="captcha-row">
+          <div class="captcha-q"><span id="captchaText"></span></div>
+          <input type="text" class="captcha-a" id="captcha" placeholder="Answer">
+          <button type="button" class="captcha-refresh" id="captchaRefresh" aria-label="New captcha">
+            <i class="fa-solid fa-arrows-rotate"></i>
+          </button>
+        </div>
+
+        <div class="form-message" id="formMessage"></div>
+        <button type="submit" class="signin-btn">LOGIN</button>
+      </form>
+
+      <div class="footer">© 2026 <span class="brand">SmileSMS</span></div>
+    </div>
+  </section>
+</main>
+
+<script>
+const loginForm = document.getElementById('loginForm');
+const togglePassword = document.getElementById('togglePassword');
+const password = document.getElementById('password');
+const passwordIcon = togglePassword.querySelector('i');
+const captchaText = document.getElementById('captchaText');
+const captchaInput = document.getElementById('captcha');
+const captchaRefresh = document.getElementById('captchaRefresh');
+const formMessage = document.getElementById('formMessage');
+
+let correctAnswer = 0;
+
+function generateCaptcha() {
+  const a = Math.floor(Math.random() * 10);
+  const b = Math.floor(Math.random() * (11 - a));
+  correctAnswer = a + b;
+  captchaText.textContent = `${a} + ${b} = ?`;
+  captchaInput.value = '';
+}
+
+captchaRefresh.addEventListener('click', generateCaptcha);
+
+togglePassword.addEventListener('click', () => {
+  const isHidden = password.type === 'password';
+  password.type = isHidden ? 'text' : 'password';
+  passwordIcon.className = isHidden ? 'fa-solid fa-eye-slash' : 'fa-solid fa-eye';
+});
+
+
+loginForm.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  formMessage.classList.remove('success');
+  formMessage.textContent = '';
+  const u = document.getElementById('username').value.trim();
+  const p = password.value.trim();
+  const c = captchaInput.value.trim();
+
+  if (!u || !p || !c) {
+    formMessage.textContent = 'Please complete all fields.';
+    return;
+  }
+
+  if (Number(c) !== correctAnswer) {
+    formMessage.textContent = 'Invalid captcha. Please try again.';
+    generateCaptcha();
+    return;
+  }
+
+  const submitBtn = loginForm.querySelector('.signin-btn');
+  submitBtn.disabled = true;
+  submitBtn.innerHTML = 'Signing in...';
+
+  try {
+    const response = await fetch('/api/auth/login', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ username: u, password: p })
+    });
+    const data = await response.json();
+
+    if (response.ok && data.success) {
+      sessionStorage.setItem('admin_logged_in', '1');
+      sessionStorage.setItem('admin_user', JSON.stringify(data));
+      const ROLE_URL = { 'Admin': '/ints/admin/SMSDashboard', 'Manager': '/ints/manager/SMSDashboard',
+                        'Agent': '/ints/agent/SMSDashboard', 'Client': '/ints/client/SMSDashboard',
+                        'Reseller': '/ints/client/SMSDashboard' };
+      const target = data.role === 'TestPanel' ? '/ints/test' : (ROLE_URL[data.role] || '/dashboard');
+      window.location.href = target;
+      return;
+    }
+    throw new Error(data.detail || 'Invalid username or password');
+  } catch (err) {
+    formMessage.textContent = err.message || 'Login failed. Please check your credentials.';
+    generateCaptcha();
+  } finally {
+    submitBtn.disabled = false;
+    submitBtn.innerHTML = '<i class="fa-solid fa-lock"></i> LOGIN';
+  }
+});
+
+window.addEventListener('load', () => {
+  if (sessionStorage.getItem('admin_logged_in') === '1') {
+    let role = '';
+    try { role = JSON.parse(sessionStorage.getItem('admin_user') || '{}').role; } catch (e) {}
+    const ROLE_URL = { 'Admin': '/ints/admin/SMSDashboard', 'Manager': '/ints/manager/SMSDashboard',
+                      'Agent': '/ints/agent/SMSDashboard', 'Client': '/ints/client/SMSDashboard',
+                      'Reseller': '/ints/client/SMSDashboard' };
+    window.location.href = role === 'TestPanel' ? '/ints/test' : (ROLE_URL[role] || '/dashboard');
+    return;
+  }
+  generateCaptcha();
+});
+</script>
+
+</body>
+</html>

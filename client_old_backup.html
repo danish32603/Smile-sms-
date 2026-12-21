@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Client Panel — RTX SMS</title>
+<link rel="icon" type="image/jpeg" href="/static/img/rtx-logo.jpg">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<link rel="stylesheet" href="/static/css/style.css">
+<style>
+  /* Client-specific theme */
+  :root { --accent: #4c6ef5; --accent-hover: #3b5bdb; --accent-glow: rgba(76,110,245,0.15); }
+  .brand-icon { background: linear-gradient(135deg,#4c6ef5,#3b5bdb) !important; }
+  .nav-item.active { color: #4c6ef5 !important; background: rgba(76,110,245,0.12) !important; border-left-color: #4c6ef5 !important; }
+  .btn-primary { background: #4c6ef5 !important; }
+  .btn-primary:hover { background: #3b5bdb !important; }
+  .stat-icon.blue { background: rgba(76,110,245,0.15); color: #4c6ef5; }
+  .client-badge {
+    background: linear-gradient(135deg,#4c6ef5,#3b5bdb);
+    color:#fff; padding:3px 10px; border-radius:20px; font-size:11px; font-weight:700;
+  }
+</style>
+</head>
+<body>
+
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-brand">
+    <img src="/static/img/rtx-logo.jpg" class="brand-logo" alt="RTX SMS">
+    <div style="flex:1;">
+      <div class="brand-text">RTX <strong>SMS</strong></div>
+      <div style="font-size:10px;color:var(--text-muted)" id="client-name-sub">Loading…</div>
+    </div>
+    <button class="sidebar-close" onclick="toggleSidebar()"><i class="fas fa-times"></i></button>
+  </div>
+  <div class="sidebar-nav">
+    <div class="nav-item active" onclick="loadPage('dashboard')" id="nav-dashboard">
+      <i class="fas fa-gauge-high"></i><span>Dashboard</span>
+    </div>
+    <div class="nav-item" onclick="loadPage('my-numbers')" id="nav-my-numbers">
+      <i class="fas fa-mobile-screen"></i><span>My Numbers</span>
+    </div>
+    <div class="nav-item" onclick="loadPage('my-sms')" id="nav-my-sms">
+      <i class="fas fa-comment-sms"></i><span>My SMS</span>
+    </div>
+    <div class="nav-item" onclick="loadPage('my-balance')" id="nav-my-balance">
+      <i class="fas fa-wallet"></i><span>My Balance</span>
+    </div>
+    <div class="nav-item" onclick="loadPage('my-earnings')" id="nav-my-earnings">
+      <i class="fas fa-coins"></i><span>My Earnings</span>
+    </div>
+    <div class="nav-item" onclick="loadPage('my-profile')" id="nav-my-profile">
+      <i class="fas fa-user"></i><span>My Profile</span>
+    </div>
+    <div class="nav-item" onclick="loadPage('news')" id="nav-news">
+      <i class="fas fa-bullhorn"></i><span>News</span>
+    </div>
+    <div class="nav-item" onclick="loadPage('sms-test-panel')" id="nav-sms-test-panel">
+      <i class="fas fa-vial"></i><span>SMS Test Panel</span>
+    </div>
+  </div>
+</aside>
+
+<div class="main-wrapper" id="main-wrapper">
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="menu-toggle" onclick="toggleSidebar()"><i class="fas fa-bars"></i></button>
+      <div class="breadcrumb" id="breadcrumb">Dashboard</div>
+    </div>
+    <div class="topbar-right">
+      <div class="topbar-stat">
+        <span class="pulse-dot"></span>
+        <span id="live-stat">Live</span>
+      </div>
+      <button class="topbar-btn" onclick="toggleTheme()"><i class="fas fa-circle-half-stroke" id="theme-icon"></i></button>
+      <div class="topbar-avatar" id="client-topbar">
+        <i class="fas fa-user"></i>
+        <span id="client-username">Client</span>
+        <span class="client-badge">CLT</span>
+      </div>
+      <button class="topbar-btn" onclick="doLogout()" title="Logout" style="color:var(--red-light)">
+        <i class="fas fa-right-from-bracket"></i>
+      </button>
+    </div>
+  </header>
+  <main class="page-content" id="page-content"></main>
+</div>
+
+<div class="toast-container" id="toast-container"></div>
+<div class="modal-overlay" id="modal-overlay" onclick="closeModal()">
+  <div class="modal" id="modal" onclick="event.stopPropagation()">
+    <div class="modal-header">
+      <h3 id="modal-title">Modal</h3>
+      <button onclick="closeModal()"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="modal-body" id="modal-body"></div>
+  </div>
+</div>
+
+<script src="/static/js/client.js"></script>
+</body>
+</html>
